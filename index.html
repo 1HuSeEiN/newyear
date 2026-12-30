@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجرة حسين & بتول | 2027 🌌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+</head>
+
+<body>
+    <!-- Cinematic Intro Gate -->
+    <div id="intro-gate" class="intro-gate">
+        <div class="intro-content">
+            <span class="intro-sub">✨ 6 ديسمبر 2025 ➔ 2027 ✨</span>
+            <h1 class="intro-title">بتولتي</h1>
+            <button class="hud-btn glow intro-btn" onclick="enterGalaxy()">افتحي مجرتنا 🌌</button>
+        </div>
+    </div>
+
+    <!-- Nebula Glow Layer -->
+    <div class="nebula-bg"></div>
+
+    <!-- 3D Interactive Galaxy Canvas -->
+    <canvas id="galaxy-canvas"></canvas>
+
+    <!-- Audio -->
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Space HUD Header -->
+    <header class="hud-header">
+        <div class="hud-brand">
+            <span class="script-font">H & B</span>
+            <span class="hud-tag">مجرة 2027 🌌</span>
+        </div>
+        <div class="hud-controls">
+            <button id="music-btn" class="hud-btn">🎵 تشغيل الأغنية</button>
+            <button id="fireworks-btn" class="hud-btn glow">احتفال 2027 🎆</button>
+        </div>
+    </header>
+
+    <!-- Center Constellation Intro + 2027 Countdown -->
+    <div class="galaxy-hint" id="galaxy-hint">
+        <h1>سماء ذكرياتنا • 6 ديسمبر ➔ 2027 ✨</h1>
+        <div class="countdown-2027" id="countdown-2027">جاري حساب العد التنازلي...</div>
+    </div>
+
+    <!-- Constellation Nodes (Positioned in 3D/Parallax Space) -->
+    <div class="constellation-layer" id="constellation-layer">
+        <svg class="constellation-lines" id="constellation-svg">
+            <path id="constellation-path" d="" />
+        </svg>
+
+        <button class="star-node" style="--x: 26%; --y: 25%;" data-modal="modal-start">
+            <span class="orb-3d orb-gold"></span>
+            <span class="node-label">1. 6 ديسمبر • البداية</span>
+        </button>
+
+        <button class="star-node" style="--x: 74%; --y: 35%;" data-modal="modal-batool">
+            <span class="orb-3d orb-saturn"><span class="ring-3d"></span></span>
+            <span class="node-label">2. كوكب بتولتي</span>
+        </button>
+
+        <button class="star-node" style="--x: 28%; --y: 48%;" data-modal="modal-year">
+            <span class="orb-3d orb-sun"></span>
+            <span class="node-label">3. سنة كاملة مع بعض</span>
+        </button>
+
+        <button class="star-node" style="--x: 74%; --y: 60%;" data-modal="modal-details">
+            <span class="orb-3d orb-cyan"></span>
+            <span class="node-label">4. تفاصيل أعشقها فيكِ</span>
+        </button>
+
+        <button class="star-node" style="--x: 28%; --y: 72%;" data-modal="modal-promises">
+            <span class="orb-3d orb-purple"></span>
+            <span class="node-label">5. وعودي لكِ بـ 2027</span>
+        </button>
+
+        <button class="star-node final-star" style="--x: 50%; --y: 86%;" data-modal="modal-2027">
+            <span class="orb-3d orb-portal"></span>
+            <span class="node-label">6. بوابة 2027 🎆</span>
+        </button>
+    </div>
+
+    <!-- MODALS -->
+    <!-- 1. Dec 6 Start -->
+    <div id="modal-start" class="space-modal hidden">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="m-badge">✨ المحطة 1 • 6 ديسمبر 2025</div>
+            <h2>يوم تعارفنا الأجمل</h2>
+            <p>
+                في يوم 6 ديسمبر 2025، ما كنت أعرف إن هذا التاريخ راح يصير أجمل وأغلى يوم بحياتي كلها.
+                من أول كلمة وأول ضحكة، حسّيت إن في شيء مختلف، إن الدنيا قاعدة تهديني إنسانة تشبه الروح والراحة.
+                شكراً لأنكِ دخلتِ عالمي، وشكراً لأنكِ صرتِ أجمل صدفة تمنيت لو إنها صارت من زمان.
+            </p>
+            <button class="hud-btn glow" style="margin-top: 16px;" onclick="nextPlanet('modal-batool')">الكوكب التالي 🪐</button>
+        </div>
+    </div>
+
+    <!-- 2. Planet Batool -->
+    <div id="modal-batool" class="space-modal hidden">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="m-badge">🪐 المحطة 2 • زاد حبنا</div>
+            <img src="batool-photo.jpg" alt="بتول" class="m-photo" onerror="this.src='batool-card.png'">
+            <h2>كل يوم يزيد حبي لكِ</h2>
+            <p>
+                مع كل يوم يمر علينا، كنت أكتشف فيكِ شيء جديد يخليني أتعلق فيكِ أكثر وأحبكِ أضعاف.
+                أحب طيبة قلبكِ، وأحب كيف إنكِ تخلين أبسط لحظات يومي لها طعم ثاني ومعنى ثاني.
+                إنتِ مو بس شخص عادي بحياتي.. إنتِ المكان اللي أرتاح فيه، والضحكة اللي أستناها كل يوم.
+            </p>
+            <button class="hud-btn glow" style="margin-top: 16px;" onclick="nextPlanet('modal-year')">الكوكب التالي 💫</button>
+        </div>
+    </div>
+
+    <!-- 3. Full Year -->
+    <div id="modal-year" class="space-modal hidden">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="m-badge">💫 المحطة 3 • أكثر من سنة</div>
+            <h2>أيامنا وساعاتنا مع بعض</h2>
+            <p>
+                مرّت أكثر من سنة كاملة وإحنا مع بعض، عشنا فيها أيام حلوة، وضحكنا من قلبنا، وتخطينا سوا كل لحظة صعبة.
+                كل ساعة مرت وإحنا نحكي أو نضحك، كانت تثبت لي إن وجودكِ جنبي هو أكبر نعمة بحياتي.
+            </p>
+            <div class="mini-stats">
+                <div><strong id="days-count">389</strong><span>يوم</span></div>
+                <div><strong id="hours-count">9,336</strong><span>ساعة</span></div>
+                <div><strong>∞</strong><span>حب</span></div>
+            </div>
+            <button class="hud-btn glow" style="margin-top: 16px;" onclick="nextPlanet('modal-details')">الكوكب التالي 💖</button>
+        </div>
+    </div>
+
+    <!-- 4. Sweet Details -->
+    <div id="modal-details" class="space-modal hidden">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="m-badge">💖 المحطة 4 • تفاصيلكِ</div>
+            <h2>أشياء ما أملّ منها فيكِ</h2>
+            <p>
+                أحب ضحكتكِ اللي تردّ الروح وتنسيني كل تعب الدنيا، وأحب عيونكِ اللي فيها أماني وراحتي.
+                أحب ذوقكِ، تنسيقكِ، كلامكِ، وحتى تفاصيلكِ الصغيرة اللي يمكن ما تنتبهين لها.. بس أنا أنتبه لكل شيء فيكِ وأعشقه.
+            </p>
+            <button class="hud-btn glow" style="margin-top: 16px;" onclick="nextPlanet('modal-promises')">الكوكب التالي 🌹</button>
+        </div>
+    </div>
+
+    <!-- 5. 2027 Promises -->
+    <div id="modal-promises" class="space-modal hidden">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="m-badge">🌹 المحطة 5 • وعودي لكِ</div>
+            <h2>في سنة 2027 أوعدكِ</h2>
+            <p>
+                أوعدكِ في هذه السنة الجديدة إني أبقى دايماً سندكِ، وأكون الشخص اللي يفرح لفرحكِ ويسندكِ وقت تعبكِ.
+                أوعدكِ نضحك أكثر، نصنع ذكريات أكثر، ونكبر سوا بالحب والثقة، وما أخلي شيء يزعّل عيونكِ الحلوة أبداً.
+            </p>
+            <button class="hud-btn glow" style="margin-top: 16px;" onclick="nextPlanet('modal-2027')">افتحي بوابة 2027 🎆</button>
+        </div>
+    </div>
+
+    <!-- 6. 2027 Portal -->
+    <div id="modal-2027" class="space-modal hidden">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="m-badge">🎆 بوابة 2027</div>
+            <div class="final-avatar-wrap">
+                <img src="batool-photo.jpg" alt="بتولتي" class="m-photo" onerror="this.src='batool-card.png'">
+            </div>
+            <h2>كل عام وإحنا مع بعض يا بتولتي</h2>
+            <p>
+                نودّع 2026 وإحنا أقرب من أي وقت مضى، ونستقبل 2027 وإحنا إيد بإيد.
+                أتمنى لكِ سنة مليانة سعادة وراحة بال ونجاح، وأتمنى تبقين دايماً بقلبي وحياتي.. كل عام وإنتِ حبيبتي وملكتي.
+            </p>
+            <div class="golden-seal">حسين ❤️ بتول • 2027</div>
+            <img src="signature-gold.png" alt="توقيع حسين" class="signature-img">
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button class="hud-btn glow" onclick="triggerFireworks()">ألعاب نارية 🎆</button>
+                <button class="hud-btn" onclick="downloadSouvenir()">حفظ بطاقة الذكرى 📸</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Rotating Love Reasons -->
+    <div class="love-ticker" id="love-ticker">أحب ضحكتكِ اللي تردّ الروح ✨</div>
+
+    <script src="signature-data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
