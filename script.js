@@ -214,11 +214,11 @@ updateCountdown2027();
 
 // 4. Rotating Love Reasons Ticker
 const reasons = [
-    'أحب ضحكتكِ اللي تردّ الروح ✨',
-    'أحب عيونكِ اللي فيها أماني 👁️',
-    'أحب وجودكِ معي من 6 ديسمبر 2025 ❤️',
-    'أحب أناقتكِ وتفاصيلكِ الحلوة 🌹',
-    '2027 بتكون سنتنا الأحلى بإذن الله 🎆'
+    'أحب ضحكتچ اللي ترد الروح ✨',
+    'أحب عيونچ اللي بيها أماني 👁️',
+    'أحب وجودچ يمي من 6 ديسمبر 2025 ❤️',
+    'أحب أناقتچ وتفاصيلچ الحلوة 🌹',
+    '2027 راح تكون سنتنا الأحلى بإذن الله 🎆'
 ];
 let reasonIdx = 0;
 setInterval(() => {
@@ -295,7 +295,7 @@ function downloadSouvenir() {
 
     g.fillStyle = '#f8fafc';
     g.font = '38px Cairo, sans-serif';
-    g.fillText('كل عام وإحنا مع بعض يا أجمل ما في حياتي ❤️', 540, hasPhoto ? 790 : 720);
+    g.fillText('كل عام وإحنا سوة يا أحلى شي بحياتي ❤️', 540, hasPhoto ? 790 : 720);
 
     if (sigDataImg.complete && sigDataImg.naturalWidth > 0) {
         g.drawImage(sigDataImg, 340, hasPhoto ? 860 : 860, 400, 180);
@@ -366,7 +366,7 @@ function spawnShootingStar() {
         playChime(920);
         spawnSparkles(star.getBoundingClientRect().left, star.getBoundingClientRect().top);
         const ticker = document.getElementById('love-ticker');
-        if (ticker) ticker.textContent = 'تمنّي أمنية لـ 2027.. وإن شاء الله تتحقق لكِ ❤️✨';
+        if (ticker) ticker.textContent = 'تمني أمنية لـ 2027.. وإن شاء الله تتحقق إلچ ❤️✨';
         star.remove();
     };
 
